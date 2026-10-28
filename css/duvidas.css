@@ -1,0 +1,110 @@
+/* ===== Página "Dúvidas" (carregar depois do style.css) ===== */
+
+/* Página atual no menu */
+.menu a[aria-current="page"] { color: var(--amarelo); }
+.menu a[aria-current="page"]::after { width: 100%; }
+
+/* Título com fundo animado */
+.dv-hero {
+  position: relative; overflow: hidden;
+  min-height: clamp(260px, 36vw, 400px);
+  display: grid; place-items: center; text-align: center;
+  background: var(--branco);
+  border-bottom: 1px solid rgba(0, 0, 0, .1);
+}
+.dv-padrao { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dv-hero__texto { position: relative; padding-block: 2rem; }
+.dv-hero h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem); color: var(--vinho-escuro);
+  margin-bottom: .2em;
+  text-shadow: 0 0 22px var(--branco), 0 0 10px var(--branco);
+}
+.dv-hero p {
+  max-width: 46ch; margin: 0 auto; font-weight: 500; color: var(--preto);
+  text-shadow: 0 0 12px var(--branco), 0 0 6px var(--branco);
+}
+
+/* Botões de redes sociais */
+.dv-redes { background: var(--cinza-claro); padding-block: 2rem; }
+.dv-redes__botoes { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+.dv-botao {
+  display: flex; align-items: center; justify-content: center; gap: .9rem;
+  min-width: 270px; padding: .75rem 1.6rem;
+  background: var(--vinho); color: var(--branco);
+  border-radius: var(--raio); text-decoration: none;
+  font-weight: 700; letter-spacing: .02em;
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.dv-botao:hover { background: var(--vinho-escuro); transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, .25); }
+.dv-botao__icone {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--branco); font-size: 1.45rem;
+}
+.dv-botao__icone--whats { color: var(--verde-whats); }
+.dv-botao__icone--insta i {
+  background: linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Contatos e mapa */
+.dv-contato { background: var(--vinho); color: var(--branco); padding-block: clamp(3rem, 7vw, 4.5rem); }
+.dv-contato__grade { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+.dv-contato h2 { color: var(--amarelo); font-size: 1.6rem; }
+.dv-dados li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid rgba(255, 251, 251, .2); }
+.dv-dados li:last-child { border-bottom: 0; }
+.dv-dados i {
+  flex: none; display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--vinho-escuro); color: var(--amarelo); font-size: 1.1rem;
+}
+.dv-dados strong { display: block; color: var(--amarelo); font-size: .9rem; }
+.dv-dados a { text-decoration: none; }
+.dv-dados a:hover { color: var(--amarelo); text-decoration: underline; }
+
+.dv-mapa {
+  aspect-ratio: 16 / 11; border-radius: var(--raio); overflow: hidden;
+  background: var(--vinho-escuro); box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+}
+.dv-mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
+.dv-mapa__acoes { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
+.dv-mapa__acoes a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .55rem 1.1rem; border: 2px solid var(--amarelo); border-radius: var(--raio);
+  color: var(--amarelo); font-weight: 600; font-size: .9rem; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.dv-mapa__acoes a:hover { background: var(--amarelo); color: var(--preto); }
+
+/* Perguntas frequentes */
+.dv-faq { padding-block: clamp(3rem, 7vw, 5rem); }
+.dv-titulo { text-align: center; color: var(--vinho); font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: 2rem; }
+.dv-faq__lista { max-width: 820px; margin-inline: auto; display: grid; gap: .8rem; }
+.dv-faq details {
+  background: var(--cinza-claro); border-left: 5px solid var(--vinho);
+  border-radius: var(--raio); padding: 1rem 1.3rem;
+  transition: border-color .25s;
+}
+.dv-faq details[open] { border-left-color: var(--amarelo); }
+.dv-faq summary {
+  display: flex; align-items: center; gap: .8rem;
+  cursor: pointer; list-style: none; font-weight: 600; color: var(--vinho);
+}
+.dv-faq summary::-webkit-details-marker { display: none; }
+.dv-faq summary i { color: var(--laranja); width: 1.4rem; text-align: center; }
+.dv-faq summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; }
+.dv-faq details[open] summary::after { content: "\2212"; }
+.dv-faq details p { margin: .8rem 0 0; }
+
+/* Celular */
+@media (max-width: 860px) {
+  .dv-contato__grade { grid-template-columns: 1fr; gap: 2rem; }
+  .dv-botao { width: 100%; }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .dv-botao, .dv-mapa__acoes a, .dv-faq details { transition: none; }
+  .dv-botao:hover { transform: none; }
+}

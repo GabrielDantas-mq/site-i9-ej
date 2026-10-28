@@ -24,6 +24,7 @@
 }
 .qs-texto { max-width: 68ch; margin: 2rem auto 0; text-align: left; font-size: 1.05rem; }
 .qs-texto p:first-child { font-size: 1.2rem; }
+.qs-texto p {text-align:center;}
 .qs-destaque {
   max-width: 68ch; margin: 2rem auto 0; text-align: left;
   padding: 1.2rem 1.5rem;
@@ -31,6 +32,7 @@
   border-left: 6px solid var(--amarelo);
   border-radius: 0 var(--raio) var(--raio) 0;
   color: var(--vinho); font-weight: 700; font-size: 1.1rem;
+  text-align: center;
 }
 
 /* Seções */
@@ -65,6 +67,7 @@
 .qs-faixa { background: var(--vinho-escuro); color: var(--branco); padding-block: clamp(3rem, 7vw, 5rem); }
 .qs-faixa h2 { color: var(--amarelo); font-size: 1.6rem; }
 .qs-faixa p { margin: 0; }
+.qs-faixa p {text-align: left;}
 
 /* Celular */
 @media (max-width: 860px) {

@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Serviços | I9 Engenharia Jr.</title>
-  <meta name="description" content="Conheça os serviços de engenharia civil e de engenharia de produção da I9 Engenharia Jr.">
+  <meta name="description" content="Conheça os serviços de Engenharia Civil e Engenharia de Produção oferecidos pela I9 Engenharia Jr. da UFAL Campus do Sertão.">
   
   <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/jpeg" href="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/4. SÍMBOLO/1. JPG/SIMBOLO VERMEHO.jpg">
+  <link rel="icon" type="image/png" href="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/4. SÍMBOLO/1. JPG/SIMBOLO VERMEHO.jpg">
   
-  <!-- Biblioteca de Ícones FontAwesome -->
+  <!-- Ícones FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- CSS -->
@@ -24,7 +24,6 @@
   <header class="topo">
     <div class="container topo__barra">
       <a class="marca" href="index.html" aria-label="I9 Engenharia Jr. - início">
-        <!-- Logo Branca para destacar no fundo escuro -->
         <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="I9 Engenharia Jr." class="marca__logo">
       </a>
 
@@ -37,8 +36,7 @@
         <a href="servicos.html" aria-current="page">Serviços</a>
         <a href="portfolio.html">Portfólio</a>
         <a href="quemsomos.html">Quem somos</a>
-        <a href="contato.html">Contato</a>
-        <!-- Botão WhatsApp com Ícone FontAwesome -->
+        <a href="duvidas.html">Dúvidas</a>
         <a class="menu__whats" href="https://wa.me/558296107012" target="_blank" rel="noopener">
           <i class="fa-brands fa-whatsapp"></i> WhatsApp
         </a>
@@ -48,19 +46,387 @@
 
   <!-- ===== CONTEÚDO ===== -->
   <main>
-    <section class="pagina" id="servicos">
+    <!-- ===== HERO COM FUNDO ANIMADO ===== -->
+    <section class="dv-hero servicos-hero">
+      <canvas id="padrao" class="dv-padrao"></canvas>
+      <div class="dv-hero__texto container">
+        <h1>Nossos Serviços</h1>
+        <p>Soluções completas e personalizadas em Engenharia Civil e Engenharia de Produção desenvolvidas por especialistas da UFAL.</p>
+        
+        <!-- Botões de Filtro -->
+        <div class="servicos__filtros" role="tablist">
+          <button class="filtro__btn ativo" data-filtro="todos">Todos os Serviços</button>
+          <button class="filtro__btn" data-filtro="civil"><i class="fa-solid fa-helmet-safety"></i> Engenharia Civil</button>
+          <button class="filtro__btn" data-filtro="producao"><i class="fa-solid fa-chart-pie"></i> Engenharia de Produção</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GRADE DE SERVIÇOS ===== -->
+    <section class="servicos-grade-secao">
       <div class="container">
-        <h1>Serviços</h1>
-        <!-- Conteúdo da página Serviços entra aqui -->
+        <div class="servicos__grade">
+
+          <!-- ENGENHARIA CIVIL -->
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Projeto Arquitetônico" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Projeto Arquitetônico</h3>
+              <p>Criação completa do conceito e das plantas arquitetônicas do imóvel, com foco em conforto, funcionalidade e estética. Planejamento detalhado com apoio de softwares de mercado como Autodesk Revit.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Projeto%20Arquitetônico" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Design de Interiores" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Design de Interiores</h3>
+              <p>Ambientes internos mais funcionais e esteticamente harmoniosos sem necessidade de obra pesada. Escolha estratégica de mobiliário, iluminação, paleta de cores e acabamentos.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Design%20de%20Interiores" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Maquetes Eletrônicas e Renderização" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Maquetes Eletrônicas e Renderização</h3>
+              <p>Imagens realistas e modelos 3D do projeto, facilitando a visualização exata do resultado final antes da construção e auxiliando na tomada de decisões.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Maquetes%20Eletrônicas" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Levantamento e Desenho de Plantas" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Levantamento e Desenho de Plantas</h3>
+              <p>Elaboração de plantas técnicas precisas para documentação, regularização e execução de obras com base em medições detalhadas em campo.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Levantamento%20e%20Desenho%20de%20Plantas" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Residencial Sustentável" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Residencial Sustentável</h3>
+              <p>Projetos arquitetônicos com foco ecológico que valorizam a integração entre natureza, luz natural e ventilação, reduzindo o consumo energético e utilizando materiais sustentáveis.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Residencial%20Sustentável" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Projeto Estrutural" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Projeto Estrutural</h3>
+              <p>Dimensionamento seguro e otimizado da estrutura de concreto ou aço da edificação, garantindo estabilidade, economia de insumos e atendimento rigoroso às normas da ABNT.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Projeto%20Estrutural" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Projeto Elétrico" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Projeto Elétrico</h3>
+              <p>Dimensionamento e representação técnica de todo o sistema elétrico do imóvel, promovendo segurança contra sobrecargas, eficiência energética e funcionalidade.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Projeto%20Elétrico" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Projeto de Pequenas Reformas" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Projeto de Pequenas Reformas</h3>
+              <p>Planejamento técnico e visual para intervenções em imóveis residenciais ou comerciais, otimizando recursos e valorizando o espaço existente.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Projeto%20de%20Pequenas%20Reformas" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Ensaios Laboratoriais" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Ensaios Laboratoriais</h3>
+              <p>Testes de controle tecnológico para solos, pavers, blocos de concreto e corpos-de-prova. Garantia de qualidade e resistência das matérias-primas na obra.</p>
+              
+              <details class="ensaios-lista">
+                <summary><i class="fa-solid fa-list-check"></i> Ver Lista de 11 Ensaios</summary>
+                <ul>
+                  <li>Resistência à compressão em Corpo de Prova de Concreto</li>
+                  <li>Resistência à compressão em Paver</li>
+                  <li>Resistência à compressão em Bloco de Concreto</li>
+                  <li>Moldagem de corpo-de-prova (10x20cm)</li>
+                  <li>Aluguel de moldes (10x20cm)</li>
+                  <li>Ensaio Granulométrico (Peneiramento e Sedimentação)</li>
+                  <li>Ensaio de Permeabilidade - Carga Constante</li>
+                  <li>Ensaio de Compactação de Solo</li>
+                  <li>Ensaio de Esclerometria e Slump Test</li>
+                </ul>
+              </details>
+
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Ensaios%20Laboratoriais" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Urbanização" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Urbanização</h3>
+              <p>Planejamento urbano e desenvolvimento de espaços públicos ou privados com foco em mobilidade, acessibilidade, paisagismo e integração funcional.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Urbanização" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Projeto Hidrossanitário" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Projeto Hidrossanitário</h3>
+              <p>Projetos de água fria, água quente, esgoto e drenagem pluvial para garantir eficiência, higiene, segurança e o devido fluxo hídrico da edificação.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Projeto%20Hidrossanitário" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Orçamento de Obras" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Orçamento de Obras</h3>
+              <p>Levantamento detalhado de quantitativos de materiais, mão de obra e custos operacionais, garantindo maior controle financeiro e viabilidade antes da execução.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Orçamento%20de%20Obras" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Topografia" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Topografia</h3>
+              <p>Levantamento e análise técnica detalhada do terreno por meio de medições de alta precisão, fornecendo a altimetria e planimetria essenciais para o projeto.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Topografia" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Prevenção e Combate a Incêndio" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Prevenção e Combate a Incêndio</h3>
+              <p>Desenvolvimento de projetos de segurança (AVCB/CLCB) em conformidade com as exigências do Corpo de Bombeiros, sinalização e rotas de fuga.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Combate%20a%20Incêndio" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="civil">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="As Built" loading="lazy">
+              <span class="card-servico__tag civil">Civil</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>As Built</h3>
+              <p>Levantamento técnico pós-execução da obra para documentar com exatidão todas as alterações e características finais da edificação construída.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20As%20Built" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- ENGENHARIA DE PRODUÇÃO -->
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Pesquisa de Satisfação" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Pesquisa de Satisfação</h3>
+              <p>Coleta e análise técnica da opinião dos clientes para identificar oportunidades de melhoria, fidelização e aprimoramento da qualidade dos produtos/serviços.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Pesquisa%20de%20Satisfação" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Pesquisa de Mercado" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Pesquisa de Mercado</h3>
+              <p>Estudo de tendências, concorrência e comportamento do consumidor para orientar decisões estratégicas com fundamentação em dados.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Pesquisa%20de%20Mercado" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Pesquisa Eleitoral" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Pesquisa Eleitoral</h3>
+              <p>Levantamento e análise estatística da intenção de voto e opinião pública para direcionar estratégias de campanhas e gestão pública.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Pesquisa%20Eleitoral" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Gestão da Qualidade" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Gestão da Qualidade</h3>
+              <p>Desenvolvimento e padronização de processos para garantir eficiência, redução de desperdícios e melhoria contínua das operações da empresa.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Gestão%20da%20Qualidade" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Análise de Custos e Viabilidade" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Análise de Custos e Viabilidade</h3>
+              <p>Avaliação técnica e financeira de investimentos e projetos para determinar o retorno econômico, viabilidade e mitigação de riscos.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Análise%20de%20Custos" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Gestão de Processos e Operações" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Gestão de Processos e Operações</h3>
+              <p>Mapeamento e otimização do fluxo de trabalho com foco em ganho de produtividade, organização de equipe e alta performance.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Gestão%20de%20Processos" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Consultoria de Marketing" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Consultoria de Marketing</h3>
+              <p>Planejamento estratégico de comunicação e presença para fortalecer marcas, posicionar negócios e atrair clientes no mercado local.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Consultoria%20de%20Marketing" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="card-servico" data-categoria="producao">
+            <div class="card-servico__img-wrap">
+              <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="Otimização de Layout" loading="lazy">
+              <span class="card-servico__tag producao">Produção</span>
+            </div>
+            <div class="card-servico__corpo">
+              <h3>Otimização de Layout</h3>
+              <p>Desenvolvimento de layouts funcionais e estratégicos para fábricas, comércios e escritórios, otimizando fluxos de movimentação e espaço útil.</p>
+              <a href="https://wa.me/558296107012?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20Otimização%20de%20Layout" target="_blank" rel="noopener" class="card-servico__btn">
+                Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="cta-servicos">
+      <div class="container cta-servicos__conteudo">
+        <h2>Precisa de uma solução sob medida para seu projeto?</h2>
+        <p>Nossa equipe de consultores e engenheiros está pronta para agendar uma reunião sem compromisso.</p>
+        <a href="https://wa.me/558296107012" target="_blank" rel="noopener" class="btn-destaque">
+          <i class="fa-brands fa-whatsapp"></i> Falar com um Consultor
+        </a>
       </div>
     </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="rodape">
+  <footer class="rodape" id="contato">
     <div class="container rodape__grade">
       <div>
-        <!-- Logo Branca no rodapé -->
         <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="I9 Engenharia Jr." class="rodape__logo">
         <p>Empresa júnior de Engenharia da Universidade Federal de Alagoas, Campus do Sertão.</p>
         <p class="rodape__cnpj">CNPJ 18.713.046/0001-13</p>
@@ -73,12 +439,12 @@
           <li><a href="servicos.html">Serviços</a></li>
           <li><a href="portfolio.html">Portfólio</a></li>
           <li><a href="quemsomos.html">Quem somos</a></li>
+          <li><a href="duvidas.html">Dúvidas</a></li>
         </ul>
       </nav>
 
       <div>
         <h2>Contato</h2>
-        <!-- Lista de contatos alinhada com ícones -->
         <ul class="rodape__contatos-lista">
           <li>
             <a href="https://wa.me/558296107012" target="_blank" rel="noopener">
