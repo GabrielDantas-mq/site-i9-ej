@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>I9 Engenharia Jr. | Projetos de engenharia civil e de produção</title>
   <meta name="description" content="Empresa júnior de Engenharia da UFAL Campus do Sertão. Projetos de engenharia civil, consultoria e pesquisas em engenharia de produção.">
+  
+  <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" type="image/png" href="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/4. SÍMBOLO/1. JPG/SIMBOLO VERMEHO.jpg">
-
-  <!-- Futuro: aqui entra o CSS do BxSlider -->
+  
+  <!-- Biblioteca de Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
   <header class="topo">
     <div class="container topo__barra">
-      <a class="marca" href="#inicio" aria-label="I9 Engenharia Jr. - início">
-        <!-- Logo Branca para destacar no fundo escuro -->
+      <a class="marca" href="index.html" aria-label="I9 Engenharia Jr. - início">
         <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="I9 Engenharia Jr." class="marca__logo">
       </a>
 
@@ -28,18 +32,21 @@
       </button>
 
       <nav class="menu" id="menu" aria-label="Menu principal">
-        <a href="#inicio">Início</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#portfolio">Portfólio</a>
-        <a href="#quem-somos">Quem somos</a>
-        <a href="#contato">Contato</a>
-        <a class="menu__whats" href="https://wa.me/558296107012" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="quemsomos.html">Quem somos</a>
+        <a href="duvidas.html">Dúvidas</a>
+        <a class="menu__whats" href="https://wa.me/558296107012" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
       </nav>
     </div>
   </header>
 
   <!-- ===== CONTEÚDO ===== -->
   <main>
+    <!-- Seção Hero -->
     <section class="inicio" id="inicio">
       <div class="container">
         <h1>Projetamos ideias, construímos mudanças.</h1>
@@ -47,14 +54,177 @@
       </div>
     </section>
 
-    <!-- Próximas partes: slider (BxSlider), serviços, portfólio, quem somos, contato -->
+    <!-- ===== AVALIAÇÕES DO GOOGLE ===== -->
+    <section class="avaliacoes" id="avaliacoes">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <h2><i class="fa-brands fa-google"></i> Avaliações no Google</h2>
+          <div class="google__nota">
+            <span class="nota__numero">4.7</span>
+            <div class="estrelas">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <span class="nota__total">(22 avaliações)</span>
+          </div>
+        </div>
+
+        <div class="slider__container">
+          <button class="slider__seta seta--esquerda" aria-label="Avaliação anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="slider__trilho" id="trilho-avaliacoes">
+            <!-- Card 1 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">M</div>
+                  <div>
+                    <h3>Matheus Silva</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Atendimento excelente! Projetos entregues com rigor técnico e dentro do prazo acordado."</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">C</div>
+                  <div>
+                    <h3>Camila Santos</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Equipe extremamente dedicada e profissional. Superaram todas as expectativas do nosso projeto!"</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">R</div>
+                  <div>
+                    <h3>Rodrigo Alves</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Jovens qualificados e focados no desenvolvimento do Sertão. Recomendo muito o trabalho da I9!"</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">G</div>
+                  <div>
+                    <h3>Gabriel Lima</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Excelente consultoria em engenharia. Ajudaram a otimizar processos com grande profissionalismo."</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">J</div>
+                  <div>
+                    <h3>Juliana Oliveira</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Fizemos o projeto arquitetônico com a I9. Atendimento impecável e suporte em todas as etapas!"</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card-avaliacao">
+              <div class="card__topo">
+                <div class="card__autor">
+                  <div class="avatar">L</div>
+                  <div>
+                    <h3>Lucas Ferreira</h3>
+                    <div class="estrelas">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                  </div>
+                </div>
+                <i class="fa-brands fa-google logo-google"></i>
+              </div>
+              <p>"Profissionais super capacitados e prestativos! A entrega final superou muito as nossas expectativas."</p>
+            </div>
+          </div>
+
+          <button class="slider__seta seta--direita" aria-label="Próxima avaliação">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POR QUE ESCOLHER A I9 ===== -->
+    <section class="diferenciais" id="diferenciais">
+      <div class="container">
+        <h2 class="titulo--centralizado">Por que escolher a I9?</h2>
+        <div class="diferenciais__grade">
+          <div class="card-diferencial">
+            <div class="icone__wrapper">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3>Desde 2013 Transformando Ideias</h3>
+            <p>A I9 Engenharia Jr nasceu dentro da UFAL Campus do Sertão com um propósito: levar soluções inteligentes, acessíveis e inovadoras para transformar sonhos em projetos reais.</p>
+          </div>
+
+          <div class="card-diferencial">
+            <div class="icone__wrapper">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Crescimento que Gera Impacto</h3>
+            <p>Ao longo da nossa trajetória, conquistamos reconhecimento dentro e fora da universidade, com destaque para os títulos de Alto Crescimento e grandes projetos desenvolvidos com excelência e responsabilidade.</p>
+          </div>
+
+          <div class="card-diferencial">
+            <div class="icone__wrapper">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3>Inovação que Vai Além da Engenharia</h3>
+            <p>O nome "I9" vem de "Inove". Porque acreditamos que inovar é enxergar oportunidades onde muitos veem limitações e transformar conhecimento em desenvolvimento para o Sertão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="rodape" id="contato">
     <div class="container rodape__grade">
       <div>
-        <!-- Logo Branca no rodapé também -->
         <img src="../images/1. MARCA-20261025T221901Z-1-001/1. MARCA/0. CMYK/2. VERSÃO HORIZONTAL/0. PNG/VERSÃO HORIZONTAL POSITIVA SEM FUNDO.png" alt="I9 Engenharia Jr." class="rodape__logo">
         <p>Empresa júnior de Engenharia da Universidade Federal de Alagoas, Campus do Sertão.</p>
         <p class="rodape__cnpj">CNPJ 18.713.046/0001-13</p>
@@ -63,20 +233,36 @@
       <nav aria-label="Links do rodapé">
         <h2>Navegação</h2>
         <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#portfolio">Portfólio</a></li>
-          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="quemsomos.html">Quem somos</a></li>
+          <li><a href="duvidas.html">Dúvidas</a></li>
         </ul>
       </nav>
 
       <div>
         <h2>Contato</h2>
-        <ul>
-          <li><a href="https://wa.me/558296107012" target="_blank" rel="noopener">+55 (82) 96107012</a></li>
-          <li><a href="mailto:I9EngenhariaJr@gmail.com">I9EngenhariaJr@gmail.com</a></li>
-          <li><a href="https://www.instagram.com/i9engenhariajr" target="_blank" rel="noopener">@i9engenhariajr</a></li>
-          <li>UFAL, Campus do Sertão<br>Delmiro Gouveia - AL</li>
+        <ul class="rodape__contatos-lista">
+          <li>
+            <a href="https://wa.me/558296107012" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> +55 (82) 96107012
+            </a>
+          </li>
+          <li>
+            <a href="mailto:I9EngenhariaJr@gmail.com">
+              <i class="fa-regular fa-envelope"></i> I9EngenhariaJr@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/i9engenhariajr" target="_blank" rel="noopener">
+              <i class="fa-brands fa-instagram"></i> @i9engenhariajr
+            </a>
+          </li> 
+          <li class="endereco">
+            <i class="fa-solid fa-location-dot"></i> 
+            <span>Rodovia AL - 145, Km 3<br>Cidade Universitária,<br>Delmiro Gouveia - AL.</span>
+          </li> 
         </ul>
       </div>
     </div>
@@ -88,7 +274,12 @@
     </div>
   </footer>
 
-  <!-- Futuro: jQuery e BxSlider entram aqui, antes do js.js -->
+  <!-- Botão Flutuante do WhatsApp (Apenas Mobile) -->
+  <a href="https://wa.me/558296107012" class="whats-flutuante" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Scripts -->
   <script src="../js/js.js"></script>
 </body>
 </html>

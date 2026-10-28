@@ -1,0 +1,83 @@
+/* ===== Página "Quem somos" (carregar depois do style.css) ===== */
+
+/* Faixa vinho com a foto que "invade" a seção seguinte */
+.qs-topo { background: var(--vinho); padding-top: 2.5rem; }
+.qs-foto {
+  position: relative; z-index: 1;
+  margin: 0 auto -4.5rem;
+  max-width: 960px;
+  aspect-ratio: 2.1 / 1;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--vinho-escuro);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+}
+.qs-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+/* Apresentação */
+.qs-intro { padding: 7.5rem 0 clamp(3rem, 7vw, 5rem); text-align: center; }
+.qs-intro h1 {
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  color: var(--vinho);
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.qs-texto { max-width: 68ch; margin: 2rem auto 0; text-align: left; font-size: 1.05rem; }
+.qs-texto p:first-child { font-size: 1.2rem; }
+.qs-texto p {text-align:center;}
+.qs-destaque {
+  max-width: 68ch; margin: 2rem auto 0; text-align: left;
+  padding: 1.2rem 1.5rem;
+  background: var(--cinza-claro);
+  border-left: 6px solid var(--amarelo);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  color: var(--vinho); font-weight: 700; font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Seções */
+.qs-secao { padding-block: clamp(3rem, 7vw, 5rem); }
+.qs-secao--cinza { background: var(--cinza-claro); }
+.qs-titulo { text-align: center; color: var(--vinho); font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin-bottom: 2rem; }
+.qs-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+/* Missão e Visão */
+.qs-cartao { padding: 2.2rem; border-radius: var(--raio); transition: transform .25s ease, box-shadow .25s ease; }
+.qs-cartao:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.qs-cartao i { display: block; font-size: 2.2rem; margin-bottom: 1rem; }
+.qs-cartao h2 { font-size: 1.6rem; }
+.qs-cartao p { margin: 0; }
+.qs-cartao--vinho { background: var(--vinho); color: var(--branco); }
+.qs-cartao--vinho i, .qs-cartao--vinho h2 { color: var(--amarelo); }
+.qs-cartao--claro { background: var(--cinza-claro); border-top: 6px solid var(--vinho); }
+.qs-cartao--claro i, .qs-cartao--claro h2 { color: var(--vinho); }
+
+/* Valores */
+.qs-valores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.qs-valores li {
+  background: var(--branco); padding: 1.4rem 1rem; text-align: center;
+  font-weight: 600; color: var(--vinho);
+  border-radius: var(--raio); border-bottom: 4px solid var(--amarelo);
+  transition: transform .25s ease;
+}
+.qs-valores li:hover { transform: translateY(-4px); }
+.qs-valores i { display: block; font-size: 1.8rem; margin-bottom: .6rem; color: var(--laranja); }
+
+/* Por que escolher / Diferencial */
+.qs-faixa { background: var(--vinho-escuro); color: var(--branco); padding-block: clamp(3rem, 7vw, 5rem); }
+.qs-faixa h2 { color: var(--amarelo); font-size: 1.6rem; }
+.qs-faixa p { margin: 0; }
+.qs-faixa p {text-align: left;}
+
+/* Celular */
+@media (max-width: 860px) {
+  .qs-duplo { grid-template-columns: 1fr; }
+  .qs-foto { aspect-ratio: 16 / 10; margin-bottom: -3rem; }
+  .qs-intro { padding-top: 5rem; }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .qs-cartao, .qs-valores li { transition: none; }
+  .qs-cartao:hover, .qs-valores li:hover { transform: none; }
+}
