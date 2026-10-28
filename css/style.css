@@ -1,0 +1,166 @@
+/* ===== Paleta da I9 Engenharia Jr. ===== */
+:root {
+  --cinza-claro: #F2F2F2;
+  --branco: #FFFBFB;
+  --amarelo: #FFD833;
+  --laranja: #FFA234;
+  --vinho: #7E1E2A;
+  --vinho-escuro: #730204;
+  --preto: #000000;
+  
+  /* Cores oficiais do WhatsApp */
+  --verde-whats: #25D366;
+  --verde-whats-escuro: #128C7E;
+
+  --fonte: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --largura: 1120px;
+  
+  /* Variável para padronizar as bordas redondas */
+  --raio: 12px; 
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  line-height: 1.65;
+  color: var(--preto);
+  background: var(--branco);
+}
+main { flex: 1; }
+h1, h2 { line-height: 1.15; margin: 0 0 .6em; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+.container { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border-radius: 4px; }
+
+/* ===== Logo ===== */
+.marca { display: flex; align-items: center; text-decoration: none; }
+.marca__logo { height: 45px; width: auto; display: block; }
+.rodape__logo { height: 45px; width: auto; display: block; margin-bottom: 1rem; }
+
+/* ===== Header ===== */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--vinho); color: var(--branco);
+  border-bottom: 4px solid var(--vinho-escuro);
+}
+.topo__barra {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-block: .85rem; position: relative;
+}
+.menu { display: flex; align-items: center; gap: 1.6rem; }
+
+/* Links do menu (exceto o botão do WhatsApp) */
+.menu a:not(.menu__whats) { 
+  text-decoration: none; 
+  font-weight: 500; 
+  font-size: .95rem; 
+  transition: color 0.3s ease; 
+  position: relative; /* Necessário para posicionar a linha */
+}
+
+/* Criação da linha amarela invisível */
+.menu a:not(.menu__whats)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; /* Distância entre o texto e a linha */
+  left: 0;
+  width: 0; /* Começa com tamanho zero */
+  height: 2px; /* Espessura da linha */
+  background-color: var(--amarelo);
+  transition: width 0.3s ease; /* Animação de deslizamento */
+}
+
+/* O que acontece ao passar o mouse */
+.menu a:not(.menu__whats):hover { 
+  color: var(--amarelo); 
+}
+
+/* A linha expande para 100% da largura do texto */
+.menu a:not(.menu__whats):hover::after {
+  width: 100%;
+}
+
+/* Botão do WhatsApp com bordas arredondadas e cor oficial */
+.menu .menu__whats {
+  background: var(--verde-whats); 
+  color: var(--branco); /* Texto branco para dar contraste com o verde */
+  padding: .45rem 1.2rem; font-weight: 700;
+  border-radius: var(--raio); 
+  transition: background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.menu .menu__whats:hover { 
+  background: var(--verde-whats-escuro); 
+  color: var(--branco); 
+  transform: translateY(-2px); 
+}
+
+/* Botão do menu (só aparece no celular) - Também arredondado */
+.topo__botao {
+  display: none; background: none; border: 2px solid var(--branco);
+  padding: .5rem .55rem; cursor: pointer; flex-direction: column; gap: 4px;
+  border-radius: 6px; 
+}
+.topo__botao span { display: block; width: 22px; height: 2px; background: var(--branco); }
+
+/* ===== Conteúdo (provisório) ===== */
+.inicio { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.inicio h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); color: var(--vinho); max-width: 18ch; }
+.inicio p { font-size: 1.1rem; max-width: 56ch; }
+
+/* ===== Footer ===== */
+.rodape { background: var(--vinho-escuro); color: var(--branco); font-size: .95rem; }
+.rodape__grade {
+  display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 2.5rem;
+  padding-block: 3rem;
+}
+.rodape h2 { font-size: 1.05rem; color: var(--amarelo); margin-bottom: .8rem; }
+.rodape p { max-width: 38ch; }
+.rodape__cnpj { opacity: .85; font-size: .9rem; }
+.rodape li { padding: .2rem 0; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--amarelo); text-decoration: underline; }
+.rodape__base { background: var(--preto); padding-block: 1rem; font-size: .85rem; }
+.rodape__base p { margin: 0; max-width: none; }
+.rodape__base p {text-align: center;}
+
+/* ===== Responsivo ===== */
+@media (max-width: 860px) {
+  .topo__botao { display: flex; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: -1.25rem; right: -1.25rem;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--vinho); padding: .5rem 1.25rem 1.2rem;
+    border-bottom: 4px solid var(--vinho-escuro);
+    /* Arredondamento inferior do menu no celular */
+    border-radius: 0 0 var(--raio) var(--raio); 
+  }
+  .menu--aberto { display: flex; }
+  .menu a { padding: .8rem 0; border-bottom: 1px solid rgba(255, 251, 251, .25); }
+  
+  /* Desativa a linha deslizante no menu mobile para evitar poluição visual */
+  .menu a:not(.menu__whats)::after {
+    display: none;
+  }
+  
+  .menu .menu__whats { margin-top: .8rem; text-align: center; border-bottom: 0; }
+  .rodape__grade { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.2rem; }
+  
+  /* Ajuste no tamanho da logo para celulares */
+  .marca__logo { height: 38px; } 
+}
+
+/* ===== Movimento reduzido (Acessibilidade) ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .menu .menu__whats { transition: none; transform: none; }
+  .menu a:not(.menu__whats)::after { transition: none; }
+}
