@@ -1,0 +1,71 @@
+/* ===== Diretoria (carregar depois do quemsomos.css) ===== */
+
+.dir { background: var(--preto); color: var(--branco); padding-block: clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
+.dir-titulo { text-align: center; color: var(--amarelo); font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: .3em; }
+.dir-intro { text-align: center; max-width: 46ch; margin: 0 auto clamp(2.5rem, 6vw, 4.5rem); opacity: .85; }
+.dir-lista { display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+
+/* Cada diretor: foto de um lado, texto do outro (alterna a cada card) */
+.dir-card {
+  --lado: 1;
+  display: grid; grid-template-columns: minmax(0, 340px) 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  width: 100%; max-width: 900px; margin-inline: auto;
+}
+.dir-card:nth-child(even) { --lado: -1; grid-template-columns: 1fr minmax(0, 340px); }
+.dir-card:nth-child(even) .dir-foto { order: 2; }
+
+/* Foto em arco, com uma forma vinho e um contorno amarelo deslocados atrás */
+.dir-foto { position: relative; margin: 0; }
+.dir-foto::before, .dir-foto::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  border-radius: 999px 999px var(--raio) var(--raio);
+  transition: transform .4s ease;
+}
+.dir-foto::before { background: var(--vinho); transform: translate(calc(var(--lado) * -18px), 18px); }
+.dir-foto::after  { border: 3px solid var(--amarelo); transform: translate(calc(var(--lado) * 16px), -14px); }
+.dir-foto img {
+  position: relative; z-index: 1; display: block;
+  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 20%;
+  border-radius: 999px 999px var(--raio) var(--raio);
+  background: var(--vinho-escuro);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+}
+
+/* Texto ao lado */
+.dir-info {
+  padding: 1.6rem 1.8rem;
+  background: rgba(255, 251, 251, .06);
+  border-left: 4px solid var(--laranja);
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+.dir-card:nth-child(even) .dir-info { border-left: 0; border-right: 4px solid var(--laranja); border-radius: var(--raio) 0 0 var(--raio); }
+.dir-info h3 { margin: 0 0 .15em; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; }
+.dir-cargo { margin: 0 0 1rem; color: var(--amarelo); font-weight: 700; }
+.dir-texto { margin: 0; color: rgba(255, 251, 251, .88); }
+.dir-texto--vazio { font-style: italic; opacity: .6; }
+
+/* Efeito ao passar o mouse (só em telas com mouse) */
+@media (hover: hover) {
+  .dir-card:hover .dir-foto::before { transform: translate(calc(var(--lado) * -28px), 28px); }
+  .dir-card:hover .dir-foto::after  { transform: translate(calc(var(--lado) * 26px), -24px); }
+}
+
+/* Entrada suave ao rolar (a classe é adicionada pelo js/quemsomos.js) */
+.anima-diretoria .dir-card { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+.anima-diretoria .dir-card.dir-card--visivel { opacity: 1; transform: none; }
+
+/* Celular: foto em cima, texto embaixo */
+@media (max-width: 860px) {
+  .dir-card, .dir-card:nth-child(even) { grid-template-columns: 1fr; gap: 2.4rem; }
+  .dir-card:nth-child(even) .dir-foto { order: 0; }
+  .dir-foto { width: min(78%, 300px); margin-inline: auto; }
+  .dir-card:nth-child(even) .dir-info { border-right: 0; border-left: 4px solid var(--laranja); border-radius: 0 var(--raio) var(--raio) 0; }
+  .dir-info { padding: 1.3rem 1.4rem; }
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .dir-foto::before, .dir-foto::after { transition: none; }
+  .dir-card:hover .dir-foto::before, .dir-card:hover .dir-foto::after { transform: none; }
+}
