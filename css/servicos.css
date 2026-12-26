@@ -1,0 +1,8 @@
+/* ===== Correções da página "Serviços" (carregar DEPOIS do style.css) ===== */
+
+/* Botões de filtro sempre clicáveis */
+.servicos__filtros { position: relative; z-index: 2; }
+.filtro__btn { cursor: pointer; }
+
+/* Cards escondidos pelo filtro (mais específica que a regra do card, para sempre vencer) */
+.card-servico.escondido { display: none !important; }

@@ -1,0 +1,180 @@
+/* ===== Página "Portfólio": apresentação em slides na vertical (carregar depois do style.css) ===== */
+
+:root { --topo-h: 77px; --pf-vinho: #730204; }
+@media (max-width: 860px) { :root { --topo-h: 70px; } }
+
+/* Cada slide "encaixa" ao rolar (suave, sem prender o usuário) */
+html { scroll-snap-type: y proximity; scroll-padding-top: var(--topo-h); }
+.rodape { scroll-snap-align: end; }
+
+/* Página atual no menu */
+.menu a[aria-current="page"] { color: var(--amarelo); }
+.menu a[aria-current="page"]::after { width: 100%; }
+
+.sr-somente { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ===== Slide base ===== */
+.pf-slide {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100vh - var(--topo-h));
+  min-height: calc(100svh - var(--topo-h));
+  display: grid; place-items: center;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.25rem clamp(4.5rem, 8vw, 5.5rem);
+  scroll-snap-align: start;
+}
+.pf-slide--claro { background: var(--cinza-claro); }
+.pf-slide--escuro { background: linear-gradient(90deg, var(--pf-vinho) 0%, #000 100%); color: var(--branco); }
+
+/* Faixas diagonais nos cantos, como nos slides do PDF */
+.pf-slide::before, .pf-slide::after { content: ""; position: absolute; z-index: -1; background: var(--pf-vinho); pointer-events: none; }
+.pf-slide::before { top: 0; left: 0; width: clamp(150px, 36vw, 520px); height: clamp(14px, 2.4vw, 32px); clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+.pf-slide::after  { bottom: 0; right: 0; width: clamp(150px, 36vw, 520px); height: clamp(18px, 3vw, 40px); clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); }
+.pf-slide--escuro::before { display: none; }
+.pf-slide--escuro::after { background: var(--cinza-claro); }
+
+/* ===== Capa ===== */
+.pf-slide--capa { grid-auto-flow: row; align-content: center; justify-items: center; gap: 3rem; }
+.pf-capa__logo { width: min(88vw, 900px); height: auto; }
+.pf-dica { position: absolute; bottom: clamp(3rem, 7vw, 4.5rem); left: 0; right: 0; width: max-content; margin-inline: auto; display: grid; justify-items: center; gap: .3rem; text-decoration: none; color: var(--vinho); font-size: .85rem; font-weight: 500; }
+.pf-dica i { font-size: 1.2rem; animation: pf-pulo 1.6s ease-in-out infinite; }
+@keyframes pf-pulo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+/* ===== Quem somos ===== */
+.pf-quem { width: min(92vw, 1116px); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.pf-quem__foto { margin: 0; box-shadow: 0 16px 36px rgba(0, 0, 0, .25); }
+.pf-quem__foto img { display: block; width: 100%; height: auto; }
+.pf-quem h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); color: var(--vinho); margin-bottom: .4em; }
+.pf-quem p { margin: 0; font-size: clamp(.95rem, 1.5vw, 1.15rem); text-align: justify; hyphens: auto; }
+.pf-quem strong { color: var(--vinho); }
+
+/* ===== Áreas de atuação ===== */
+.pf-areas { width: min(92vw, 1000px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); }
+.pf-area { border: 1px solid rgba(255, 251, 251, .55); border-radius: 12px; padding: clamp(1.4rem, 3vw, 2.4rem); }
+.pf-area h3 { margin: 0 0 1rem; font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.15; text-transform: uppercase; }
+.pf-area li, .pf-divisor li { text-transform: uppercase; }
+.pf-area ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .8rem; font-size: clamp(.85rem, 1.4vw, 1.05rem); }
+
+/* ===== Slides de capítulo (fundo degradê) ===== */
+.pf-divisor { width: min(92vw, 1116px); }
+.pf-divisor h2 { margin: 0 0 1.4rem; font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.08; text-transform: uppercase; }
+.pf-divisor ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .45rem; font-size: clamp(.85rem, 1.5vw, 1.15rem); }
+
+/* ===== Slides de serviço: foto + caixa vinho sobreposta ===== */
+.pf-palco { width: min(88vw, 1116px, calc((100svh - var(--topo-h) - 7rem) * 1.95)); }
+.pf-legenda { margin: 0 0 .35rem; font-size: .72rem; color: var(--vinho); }
+.pf-foto { margin: 0; aspect-ratio: 1200 / 445; overflow: hidden; background: #e6e6e6; }
+.pf-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pf-caixa {
+  position: relative; width: 57.3%; margin: -19.3% 0 0 -7.3%;
+  aspect-ratio: 639 / 324;
+  padding: clamp(1rem, 2.6vw, 2.2rem) clamp(1.1rem, 2.8vw, 2.4rem);
+  background: var(--pf-vinho); color: var(--branco);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+}
+.pf-caixa h3 { margin: 0 0 .8em; text-align: center; text-transform: uppercase; font-size: clamp(.95rem, 1.8vw, 1.4rem); line-height: 1.2; }
+.pf-caixa p { margin: 0; font-size: clamp(.9rem, 1.6vw, 1.25rem); }
+
+/* ===== Processo de atendimento ===== */
+.pf-processo { width: min(94vw, 1116px); }
+.pf-processo h2 { margin: 0 0 clamp(1.5rem, 4vw, 2.8rem); font-size: clamp(1.5rem, 3.6vw, 2.8rem); color: var(--vinho); text-transform: uppercase; }
+.pf-processo ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pf-processo li { background: var(--pf-vinho); color: var(--branco); padding: clamp(1rem, 2vw, 1.5rem) clamp(.8rem, 1.4vw, 1.2rem); min-height: clamp(220px, 30vw, 320px); }
+.pf-passo__n { display: block; margin-bottom: 1rem; font-size: 1.1rem; font-weight: 500; }
+.pf-processo h3 { margin: 0 0 1rem; font-size: clamp(.8rem, 1.2vw, .98rem); text-transform: uppercase; line-height: 1.3; overflow-wrap: anywhere; }
+.pf-processo p { margin: 0; font-size: clamp(.82rem, 1.2vw, .95rem); opacity: .92; }
+
+/* ===== Por que escolher ===== */
+.pf-slide--foto { background: #1b0708 var(--fundo) center / cover no-repeat; color: var(--branco); }
+.pf-slide--foto::before { display: none; }
+.pf-slide--foto::after { z-index: -1; inset: 0; width: auto; height: auto; clip-path: none; background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .6)); }
+.pf-porque { width: min(92vw, 940px); }
+.pf-porque h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+.pf-porque p { margin: 0; font-size: clamp(.95rem, 1.5vw, 1.2rem); text-align: justify; hyphens: auto; }
+.pf-porque strong { color: #fff; }
+
+/* ===== Contato ===== */
+.pf-contato { width: min(92vw, 1116px); display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.pf-contato__logo { width: min(100%, 460px); height: auto; justify-self: center; }
+.pf-contato h2 { margin: 0 0 1.6rem; font-size: clamp(1.7rem, 3.4vw, 2.7rem); color: var(--vinho); }
+.pf-contato__dados { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin: 0; }
+.pf-contato__dados dt { font-size: clamp(1rem, 1.6vw, 1.25rem); text-transform: uppercase; font-weight: 500; }
+.pf-contato__dados dd { margin: .2rem 0 0; font-size: .95rem; overflow-wrap: anywhere; }
+.pf-contato__dados a { text-decoration: none; }
+.pf-contato__dados a:hover { color: var(--vinho); text-decoration: underline; }
+
+/* ===== Controles: progresso, contador e capítulos ===== */
+.pf-progresso { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; pointer-events: none; }
+.pf-progresso span { display: block; height: 100%; background: var(--amarelo); transform: scaleX(0); transform-origin: left; }
+
+.pf-contador {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 20;
+  padding: .35rem .85rem; border-radius: 999px;
+  background: rgba(0, 0, 0, .75); color: var(--branco);
+  font-size: .8rem; font-variant-numeric: tabular-nums;
+  transition: opacity .3s;
+}
+
+.pf-capitulos { position: fixed; right: 1.2rem; top: 50%; transform: translateY(-50%); z-index: 20; display: none; transition: opacity .3s; }
+.pf-capitulos ol { list-style: none; display: grid; gap: .75rem; margin: 0; padding: 0; }
+.pf-capitulos a {
+  position: relative; display: block; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--pf-vinho); border: 2px solid var(--branco); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+  transition: transform .25s, background .25s;
+}
+.pf-capitulos a[aria-current="true"] { background: var(--amarelo); transform: scale(1.4); }
+.pf-capitulos a span {
+  position: absolute; right: 26px; top: 50%; transform: translateY(-50%);
+  padding: .25rem .7rem; border-radius: 6px; white-space: nowrap;
+  background: #000; color: var(--branco); font-size: .78rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.pf-capitulos a:hover span, .pf-capitulos a:focus-visible span { opacity: 1; }
+@media (min-width: 1100px) { .pf-capitulos { display: block; } }
+
+/* Fora da apresentação (rodapé) os controles somem */
+.pf-fora .pf-contador, .pf-fora .pf-capitulos { opacity: 0; pointer-events: none; }
+
+/* ===== Animações (só quando o JS adiciona a classe pf-anima) ===== */
+.pf-anima .rv {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * .14s);
+}
+.pf-anima .pf-caixa.rv { transform: translateX(-40px); }
+.pf-anima .pf-slide--ativo .rv,
+.pf-anima .pf-slide--ativo .pf-caixa.rv { opacity: 1; transform: none; }
+
+.pf-anima .pf-foto img { transform: scale(1.14); transition: transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+.pf-anima .pf-slide--ativo .pf-foto img { transform: scale(1); }
+
+.pf-anima .pf-slide::before { transform: translateX(-100%); transition: transform .9s .1s cubic-bezier(.2, .7, .2, 1); }
+.pf-anima .pf-slide::after  { transition: transform .9s .1s cubic-bezier(.2, .7, .2, 1); }
+.pf-anima .pf-slide:not(.pf-slide--foto)::after { transform: translateX(100%); }
+.pf-anima .pf-slide--ativo::before, .pf-anima .pf-slide--ativo:not(.pf-slide--foto)::after { transform: none; }
+
+/* ===== Celular ===== */
+@media (max-width: 860px) {
+  .pf-slide--escuro { background: linear-gradient(160deg, var(--pf-vinho) 0%, #000 100%); }
+  .pf-quem, .pf-contato { grid-template-columns: 1fr; }
+  .pf-quem p, .pf-porque p { text-align: left; hyphens: none; }
+  .pf-areas { grid-template-columns: 1fr; }
+  .pf-processo ol { grid-template-columns: 1fr; }
+  .pf-processo li { min-height: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; }
+  .pf-passo__n { grid-row: span 2; margin: 0; }
+  .pf-processo h3 { margin: 0 0 .4rem; }
+  .pf-contato { text-align: center; }
+  .pf-contato__dados { grid-template-columns: 1fr; text-align: center; }
+}
+@media (max-width: 760px) {
+  .pf-palco { width: min(92vw, 560px); }
+  .pf-foto { aspect-ratio: 16 / 10; }
+  .pf-caixa { width: 94%; margin: -2.2rem 0 0 -3%; aspect-ratio: auto; }
+  .pf-contador { bottom: .8rem; }
+}
+
+/* ===== Movimento reduzido ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: none; }
+  .pf-dica i { animation: none; }
+  .pf-capitulos a, .pf-capitulos a span, .pf-contador { transition: none; }
+}
